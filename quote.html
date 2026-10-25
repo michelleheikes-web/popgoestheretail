@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Calculator | Pop Goes the Retail</title>
+<meta name="description" content="Custom apparel pop-ups, spirit wear, athletic fundraising, and the Watch Me Pop 360 photobooth in Mokena, Illinois.">
+<meta name="theme-color" content="#279c9b">
+<meta property="og:title" content="Quote Calculator | Pop Goes the Retail">
+<meta property="og:description" content="Custom apparel pop-ups, spirit wear, athletic fundraising, and the Watch Me Pop 360 photobooth in Mokena, Illinois.">
+<meta property="og:image" content="https://popgoestheretail.com/pin-logo.png">
+<meta property="og:url" content="https://popgoestheretail.com/quote">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="pin-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Pop-up shops</span><span class='star' aria-hidden='true'>★</span><span>Spirit wear</span><span class='star' aria-hidden='true'>★</span><span>Live heat press</span><span class='star' aria-hidden='true'>★</span><span>#WatchMePop</span><span class='star' aria-hidden='true'>★</span><span>Custom apparel</span><span class='star' aria-hidden='true'>★</span><span>Event experiences</span><span class='star' aria-hidden='true'>★</span><span>Photobooth 360</span><span class='star' aria-hidden='true'>★</span><span>Bulk orders</span><span class='star' aria-hidden='true'>★</span><span>Pop-up shops</span><span class='star' aria-hidden='true'>★</span><span>Spirit wear</span><span class='star' aria-hidden='true'>★</span><span>Live heat press</span><span class='star' aria-hidden='true'>★</span><span>#WatchMePop</span><span class='star' aria-hidden='true'>★</span><span>Custom apparel</span><span class='star' aria-hidden='true'>★</span><span>Event experiences</span><span class='star' aria-hidden='true'>★</span><span>Photobooth 360</span><span class='star' aria-hidden='true'>★</span><span>Bulk orders</span><span class='star' aria-hidden='true'>★</span></div></div>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="pin-logo.png" alt="" width="44" height="44"><span>Pop Goes the Retail</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="nav"><a href='index.html'>Home</a><a href='services.html'>Services</a><a href='shop.html'>Shop</a><a href='quote.html' aria-current="page">Quote</a><a href='about.html'>About</a><a href='contact.html'>Contact</a><a class="btn btn-small" href="mailto:popgoestheretail@gmail.com?subject=Pop-Up%20Inquiry&body=Name%3A%0APhone%3A%0AOrganization%20/%20Team%3A%0AEvent%20type%20%28spirit%20wear%2C%20uniforms%2C%20grad%20party%2C%20birthday%2C%20corporate%2C%20other%29%3A%0AEvent%20date%3A%0AApprox.%20quantity%3A%0A%0ATell%20us%20about%20your%20idea%3A%0A">Start a pop-up</a></nav>
+</header>
+<main id="main">
+
+<section class="page-head"><div class="wrap"><h1>Quote calculator</h1><p class="lede">Get a starting estimate in 30 seconds, then email it to us for your exact price.</p></div></section>
+<section class="calc"><div class="wrap calc-inner">
+<form id="calc" class="calc-form" onsubmit="return false">
+  <label for="item">Product</label>
+  <select id="item">
+    <option value="15">Short sleeve T-shirt (from $15)</option>
+    <option value="25">Long sleeve T-shirt (from $25)</option>
+    <option value="30">Crewneck sweatshirt (from $30)</option>
+    <option value="40">Hoodie sweatshirt (from $40)</option>
+    <option value="10">Specialty item (from $10)</option>
+  </select>
+  <label for="brand">Brand</label>
+  <select id="brand"><option>Gildan 50/50</option><option>Bella+Canvas</option><option>Not sure yet</option></select>
+  <label for="qty">Quantity</label>
+  <input id="qty" type="number" min="1" value="12" inputmode="numeric">
+  <fieldset><legend>Print placement</legend>
+    <label class="radio"><input type="radio" name="place" value="Front only" checked> Front only</label>
+    <label class="radio"><input type="radio" name="place" value="Front and back"> Front and back</label>
+  </fieldset>
+</form>
+<div class="calc-result" aria-live="polite">
+  <p class="label">Starting estimate</p>
+  <p class="total" id="total">$180</p>
+  <p id="breakdown">12 × $15 each</p>
+  <p class="fine">This uses our starting prices. Your final price depends on design layout, colors, and sizes; we'll confirm it with your mock-up.</p>
+  <a id="send" class="btn btn-big" href="#">Email this estimate</a>
+  <p class='email-note'>Button not opening your email? Write to us at <a href='mailto:popgoestheretail@gmail.com'>popgoestheretail@gmail.com</a>.</p>
+</div>
+</div></section>
+<script>
+const f=id=>document.getElementById(id);
+function upd(){
+  const sel=f('item'),p=+sel.value,q=Math.max(1,parseInt(f('qty').value)||1);
+  const name=sel.options[sel.selectedIndex].text.replace(/ \(from.*\)/,'');
+  const place=document.querySelector('input[name=place]:checked').value;
+  f('total').textContent='$'+(p*q).toLocaleString();
+  f('breakdown').textContent=q+' × $'+p+' each, '+place.toLowerCase();
+  const body='Hi! I used the quote calculator.\n\nProduct: '+name+'\nBrand: '+f('brand').value+'\nQuantity: '+q+'\nPlacement: '+place+'\nStarting estimate: $'+(p*q)+'\n\nName:\nPhone:\nNeeded by:\nDesign idea (attach your logo or inspiration):\n';
+  f('send').href='mailto:popgoestheretail@gmail.com?subject='+encodeURIComponent('Quote request: '+q+' × '+name)+'&body='+encodeURIComponent(body);
+}
+document.getElementById('calc').addEventListener('input',upd);upd();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="index.html"><img src="pin-logo.png" alt="" width="44" height="44"><span>Pop Goes the Retail</span></a>
+      <p>Custom apparel, live event pop-ups, and the Watch Me Pop 360 photobooth. Spirit wear, uniforms, and athletic fundraising. No order too big or too small.</p>
+    </div>
+    <div><h2>Explore</h2><ul><li><a href='index.html'>Home</a></li><li><a href='services.html'>Services</a></li><li><a href='shop.html'>Shop</a></li><li><a href='quote.html'>Quote</a></li><li><a href='about.html'>About</a></li><li><a href='contact.html'>Contact</a></li></ul></div>
+    <div><h2>Connect</h2><ul>
+      <li><a href="mailto:popgoestheretail@gmail.com">popgoestheretail@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/popgoestheretail">Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@popgoestheretail">TikTok</a></li>
+      <li><a href="https://www.facebook.com/share/1ETn2eSr6v/">Facebook</a></li>
+    </ul></div>
+  </div>
+  <p class="copy">© <span id="yr">2026</span> Pop Goes the Retail · Mokena, Illinois</p>
+</footer>
+<script>
+const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
+b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
