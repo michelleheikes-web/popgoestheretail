@@ -105,6 +105,7 @@ section{padding:4rem 0}
 .album-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem}
 .album{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:var(--edge);border-radius:18px;padding:1.3rem;box-shadow:var(--pop);transition:transform .12s, box-shadow .12s}
 .album:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.album-img{display:block;max-width:none;width:calc(100% + 2.6rem);margin:-1.3rem -1.3rem 1rem;height:190px;object-fit:cover;border-bottom:var(--edge);border-radius:16px 16px 0 0}
 .album h3{font-size:1.2rem}.album p{flex:1;margin:0 0 1rem}
 .album .open{font-weight:800;text-decoration:underline}
 .a0{background:var(--sun)}.a1{background:var(--mint)}.a2{background:#ffe1ec}.a3{background:#d9ecff}.a4{background:#efe6ff}
@@ -138,6 +139,7 @@ fieldset{border:0;padding:0;margin:0}
 /* about */
 .about-inner{display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:center}
 .about-text p{font-size:1.15rem;max-width:36em}
+.about-photo{width:min(340px,80vw);height:auto;justify-self:center;border:var(--edge);border-radius:18px;box-shadow:var(--pop)}
 .about-logo{width:min(300px,70vw);justify-self:center;border:var(--edge);border-radius:50%;padding:1.2rem;box-shadow:var(--pop)}
 @media (max-width:760px){.about-inner{grid-template-columns:1fr}}
 
@@ -160,3 +162,26 @@ fieldset{border:0;padding:0;margin:0}
 .site-footer a{color:var(--paper)}
 .copy{max-width:1120px;margin:2rem auto 0;font-size:.9rem;opacity:.9}
 @media (max-width:760px){.foot-grid{grid-template-columns:1fr}}
+.size-price{font-weight:700;margin:.4rem 0 .9rem}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.5rem 0}
+.work-grid img{width:100%;height:240px;object-fit:cover;border:var(--edge);border-radius:18px;box-shadow:var(--pop)}
+.work .center .btn{margin:.3rem}
+details.styles{margin:.5rem 0 1rem}
+details.styles summary{cursor:pointer;font-weight:800;text-decoration:underline;padding:.6rem 0;min-height:44px;display:flex;align-items:center}
+details.styles[open] summary{margin-bottom:.5rem}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem;margin:1.5rem 0}
+.review{margin:0;padding:1.3rem;border:var(--edge);border-radius:18px;box-shadow:var(--pop);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
+.review blockquote{margin:0 0 1rem;font-size:1.02rem;line-height:1.5}
+.review figcaption{font-weight:800}
+.faq-item{border:var(--edge);border-radius:14px;padding:.2rem 1.1rem;margin:.75rem 0;background:var(--paper)}
+.faq-item summary{cursor:pointer;font-weight:800;padding:.8rem 0;min-height:44px}
+.faq-item p{margin:0 0 1rem}
+
+
+/* Rep Your Gear teaser */
+.teaser{background:var(--sun);border-top:var(--edge);border-bottom:var(--edge);padding:1.6rem 0}
+.teaser-inner{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem}
+.teaser-tag{margin:0;background:var(--ink);color:var(--sun);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;padding:.35rem .8rem;border-radius:999px}
+.teaser-text{flex:1 1 320px}
+.teaser-text h2{margin:0 0 .2rem;font-size:clamp(1.6rem,3.5vw,2.2rem)}
+.teaser-text p{margin:0;font-size:1.05rem}

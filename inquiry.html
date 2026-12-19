@@ -27,7 +27,7 @@
   <nav id="nav" class="nav"><a href='index.html'>Home</a><a href='services.html'>Services</a><a href='shop.html'>Shop</a><a href='quote.html'>Quote</a><a href='about.html'>About</a><a href='contact.html' >Contact</a><a class="btn btn-small" href="inquiry.html?topic=Pop-Up+Inquiry">Start a pop-up</a></nav>
 </header>
 <main id="main"><section class="page-head"><div class="wrap"><h1>Let's plan your next pop!</h1><p class="lede">Tell us about your idea. We'll get back to you within one business day.</p></div></section>
-<section class="wrap" style="max-width:760px;margin:2rem auto"><form name="customer-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/inquiry-thanks.html" class="calc-form">
+<section class="wrap" style="max-width:760px;margin:2rem auto"><form name="customer-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/inquiry-thanks.html" enctype="multipart/form-data" class="calc-form">
 <input type="hidden" name="form-name" value="customer-inquiry"><p hidden><label>Leave blank <input name="bot-field"></label></p>
 <label for="name">Name *</label><input id="name" name="name" autocomplete="name" required>
 <label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required>
@@ -39,7 +39,9 @@
 <label for="qty">Estimated guests or product quantity</label><input id="qty" name="quantity">
 <label for="estimate">Quote calculator details (if applicable)</label><textarea id="estimate" name="estimate" rows="3"></textarea>
 <label for="details">Tell us about your idea! *</label><textarea id="details" name="details" rows="5" required></textarea>
-<p class="fine">For artwork or inspiration photos, email popgoestheretail@gmail.com after submitting. Please include your name.</p><button class="btn btn-big" type="submit">Submit inquiry</button></form><p>Prefer email? <a href="mailto:popgoestheretail@gmail.com">popgoestheretail@gmail.com</a></p></section>
+<label for="artwork">Logo or inspiration photo (optional)</label>
+<input id="artwork" name="artwork" type="file" accept="image/*,.pdf">
+<p class="fine">One file, up to 8 MB. Have more? Email them to popgoestheretail@gmail.com after you submit, with your name.</p><button class="btn btn-big" type="submit">Submit inquiry</button></form><p>Prefer email? <a href="mailto:popgoestheretail@gmail.com">popgoestheretail@gmail.com</a></p></section>
 <script>const params=new URLSearchParams(location.search);document.getElementById('topic').value=params.get('topic')||'';document.getElementById('estimate').value=params.get('estimate')||'';</script></main>
 <footer class="site-footer">
   <div class="foot-grid">
