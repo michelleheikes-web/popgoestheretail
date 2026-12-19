@@ -105,7 +105,7 @@ section{padding:4rem 0}
 .album-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem}
 .album{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:var(--edge);border-radius:18px;padding:1.3rem;box-shadow:var(--pop);transition:transform .12s, box-shadow .12s}
 .album:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
-.album-img{display:block;width:calc(100% + 2.6rem);margin:-1.3rem -1.3rem 1rem;height:190px;object-fit:cover;border-bottom:var(--edge);border-radius:16px 16px 0 0}
+.album-img{display:block;max-width:none;width:calc(100% + 2.6rem);margin:-1.3rem -1.3rem 1rem;height:190px;object-fit:cover;border-bottom:var(--edge);border-radius:16px 16px 0 0}
 .album h3{font-size:1.2rem}.album p{flex:1;margin:0 0 1rem}
 .album .open{font-weight:800;text-decoration:underline}
 .a0{background:var(--sun)}.a1{background:var(--mint)}.a2{background:#ffe1ec}.a3{background:#d9ecff}.a4{background:#efe6ff}
