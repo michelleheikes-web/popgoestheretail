@@ -172,4 +172,7 @@ details.styles[open] summary{margin-bottom:.5rem}
 .review{margin:0;padding:1.3rem;border:var(--edge);border-radius:18px;box-shadow:var(--pop);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
 .review blockquote{margin:0 0 1rem;font-size:1.02rem;line-height:1.5}
 .review figcaption{font-weight:800}
+.faq-item{border:var(--edge);border-radius:14px;padding:.2rem 1.1rem;margin:.75rem 0;background:var(--paper)}
+.faq-item summary{cursor:pointer;font-weight:800;padding:.8rem 0;min-height:44px}
+.faq-item p{margin:0 0 1rem}
 
