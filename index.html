@@ -48,7 +48,13 @@
   <div class="wrap teaser-inner">
     <p class="teaser-tag">Coming early 2027</p>
     <div class="teaser-text"><h2>Rep Your Gear</h2><p>Smelly pads are a volleyball problem nobody talks about. Rep Your Gear is the fix: <strong>Hang it. Air it. Rep it.</strong></p></div>
-    <a class="btn" href="inquiry.html?topic=Rep+Your+Gear+launch+list">Be the first to know</a>
+    <form class="teaser-form" name="rep-your-gear-list" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/rep-your-gear-thanks.html">
+      <input type="hidden" name="form-name" value="rep-your-gear-list">
+      <p hidden><label>Leave blank <input name="bot-field"></label></p>
+      <label for="ryg-email" class="sr-only">Email address</label>
+      <input id="ryg-email" type="email" name="email" required placeholder="Your email" autocomplete="email">
+      <button class="btn" type="submit">Get launch updates</button>
+    </form>
   </div>
 </section>
 <section class="pillars">
