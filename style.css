@@ -168,4 +168,8 @@ fieldset{border:0;padding:0;margin:0}
 details.styles{margin:.5rem 0 1rem}
 details.styles summary{cursor:pointer;font-weight:800;text-decoration:underline;padding:.6rem 0;min-height:44px;display:flex;align-items:center}
 details.styles[open] summary{margin-bottom:.5rem}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem;margin:1.5rem 0}
+.review{margin:0;padding:1.3rem;border:var(--edge);border-radius:18px;box-shadow:var(--pop);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
+.review blockquote{margin:0 0 1rem;font-size:1.02rem;line-height:1.5}
+.review figcaption{font-weight:800}
 
