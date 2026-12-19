@@ -59,13 +59,19 @@
 </div></section>
 <script>
 const f=id=>document.getElementById(id);
+// Extra charge per item for a back print. Set it to a number (e.g. 5) to add it to the estimate.
+// While it is 0, the estimate shows the front price and says the back print is priced with the mock-up.
+const BACK_PRINT=0;
 function upd(){
-  const sel=f('item'),p=+sel.value,q=Math.max(1,parseInt(f('qty').value)||1);
+  const sel=f('item'),base=+sel.value,q=Math.max(1,parseInt(f('qty').value)||1);
   const name=sel.options[sel.selectedIndex].text.replace(/ \(from.*\)/,'');
   const place=document.querySelector('input[name=place]:checked').value;
-  f('total').textContent='$'+(p*q).toLocaleString();
-  f('breakdown').textContent=q+' × $'+p+' each, '+place.toLowerCase();
-  const body='Hi! I used the quote calculator.\n\nProduct: '+name+'\nBrand: '+f('brand').value+'\nQuantity: '+q+'\nPlacement: '+place+'\nStarting estimate: $'+(p*q)+'\n\nName:\nPhone:\nNeeded by:\nDesign idea (attach your logo or inspiration):\n';
+  const back=place==='Front and back';
+  const p=base+(back?BACK_PRINT:0);
+  f('total').textContent='$'+(p*q).toLocaleString()+(back&&!BACK_PRINT?' +':'');
+  f('breakdown').textContent=q+' × $'+p+' each, '+place.toLowerCase()+(back&&!BACK_PRINT?' (back print added with your quote)':'');
+  const est='$'+(p*q)+(back&&!BACK_PRINT?' plus back print':'');
+  const body='Hi! I used the quote calculator.\n\nProduct: '+name+'\nBrand: '+f('brand').value+'\nQuantity: '+q+'\nPlacement: '+place+'\nStarting estimate: '+est+'\n\nName:\nPhone:\nNeeded by:\nDesign idea (attach your logo or inspiration):\n';
   f('send').href='inquiry.html?'+new URLSearchParams({topic:'Quote request',estimate:body.split('\n\nName:')[0]}).toString();
 }
 document.getElementById('calc').addEventListener('input',upd);upd();
