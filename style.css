@@ -161,3 +161,4 @@ fieldset{border:0;padding:0;margin:0}
 .site-footer a{color:var(--paper)}
 .copy{max-width:1120px;margin:2rem auto 0;font-size:.9rem;opacity:.9}
 @media (max-width:760px){.foot-grid{grid-template-columns:1fr}}
+.size-price{font-weight:700;margin:.4rem 0 .9rem}

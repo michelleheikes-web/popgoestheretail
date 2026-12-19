@@ -33,16 +33,26 @@
 <form id="calc" class="calc-form" onsubmit="return false">
   <label for="item">Product</label>
   <select id="item">
-    <option value="15">Short sleeve T-shirt (from $15)</option>
-    <option value="25">Long sleeve T-shirt (from $25)</option>
-    <option value="30">Crewneck sweatshirt (from $30)</option>
-    <option value="40">Hoodie sweatshirt (from $40)</option>
-    <option value="10">Specialty item (from $10)</option>
+    <option value="20,25,30">Short sleeve tee: Gildan G800 (from $20)</option>
+    <option value="25,25,25">Long sleeve tee (from $25)</option>
+    <option value="25,30,30">Crewneck: Hanes P1607 (from $25)</option>
+    <option value="30,40,45">Crewneck: Gildan 18000 (from $30)</option>
+    <option value="30,40,45">Hoodie: Gildan 18500 (from $30)</option>
+    <option value="30,35,35">Hoodie: Tultex 0320TC (from $30)</option>
+    <option value="30,40,40">Hoodie: Hanes P170 (from $30)</option>
+    <option value="35,40,40">Hoodie: Gildan G125 (from $35)</option>
+    <option value="30,35,35">Quarter-zip: Gildan 18810 (no pocket) (from $30)</option>
+    <option value="30,35,35">Quarter-zip: District DT6106 (pouch pocket) (from $30)</option>
+    <option value="40,50,50">Quarter-zip: Champion S450 (from $40)</option>
+    <option value="40,45,45">Quarter-zip: Sport-Tek ST273 (from $40)</option>
+    <option value="10,10,10">Specialty item (from $10)</option>
   </select>
-  <label for="brand">Brand</label>
-  <select id="brand"><option>Gildan 50/50</option><option>Bella+Canvas</option><option>Not sure yet</option></select>
-  <label for="qty">Quantity</label>
-  <input id="qty" type="number" min="1" value="12" inputmode="numeric">
+  <label for="qty">Quantity, S&ndash;XL (youth sizes count here)</label>
+  <input id="qty" type="number" min="0" value="12" inputmode="numeric">
+  <label for="qty2">Quantity, 2XL</label>
+  <input id="qty2" type="number" min="0" value="0" inputmode="numeric">
+  <label for="qty3">Quantity, 3XL and up</label>
+  <input id="qty3" type="number" min="0" value="0" inputmode="numeric">
   <fieldset><legend>Print placement</legend>
     <label class="radio"><input type="radio" name="place" value="Front only" checked> Front only</label>
     <label class="radio"><input type="radio" name="place" value="Front and back"> Front and back</label>
@@ -50,8 +60,8 @@
 </form>
 <div class="calc-result" aria-live="polite">
   <p class="label">Starting estimate</p>
-  <p class="total" id="total">$180</p>
-  <p id="breakdown">12 × $15 each</p>
+  <p class="total" id="total">$240</p>
+  <p id="breakdown">12 × $20</p>
   <p class="fine">This uses our starting prices. Your final price depends on design layout, colors, and sizes; we'll confirm it with your mock-up.</p>
   <a id="send" class="btn btn-big" href="#">Send this estimate</a>
   <p class='email-note'>Prefer email? Write to us at <a href='mailto:popgoestheretail@gmail.com'>popgoestheretail@gmail.com</a>.</p>
@@ -63,15 +73,21 @@ const f=id=>document.getElementById(id);
 // While it is 0, the estimate shows the front price and says the back print is priced with the mock-up.
 const BACK_PRINT=0;
 function upd(){
-  const sel=f('item'),base=+sel.value,q=Math.max(1,parseInt(f('qty').value)||1);
+  const sel=f('item'),[p1,p2,p3]=sel.value.split(',').map(Number);
+  const n=id=>Math.max(0,parseInt(f(id).value)||0);
+  const q1=n('qty'),q2=n('qty2'),q3=n('qty3'),q=q1+q2+q3;
   const name=sel.options[sel.selectedIndex].text.replace(/ \(from.*\)/,'');
   const place=document.querySelector('input[name=place]:checked').value;
-  const back=place==='Front and back';
-  const p=base+(back?BACK_PRINT:0);
-  f('total').textContent='$'+(p*q).toLocaleString()+(back&&!BACK_PRINT?' +':'');
-  f('breakdown').textContent=q+' × $'+p+' each, '+place.toLowerCase()+(back&&!BACK_PRINT?' (back print added with your quote)':'');
-  const est='$'+(p*q)+(back&&!BACK_PRINT?' plus back print':'');
-  const body='Hi! I used the quote calculator.\n\nProduct: '+name+'\nBrand: '+f('brand').value+'\nQuantity: '+q+'\nPlacement: '+place+'\nStarting estimate: '+est+'\n\nName:\nPhone:\nNeeded by:\nDesign idea (attach your logo or inspiration):\n';
+  const back=place==='Front and back',add=back?BACK_PRINT:0,later=back&&!BACK_PRINT;
+  const total=q1*(p1+add)+q2*(p2+add)+q3*(p3+add);
+  f('total').textContent='$'+total.toLocaleString()+(later?' +':'');
+  const parts=[];
+  if(q1)parts.push(q1+' × $'+(p1+add));
+  if(q2)parts.push(q2+' × $'+(p2+add)+' (2XL)');
+  if(q3)parts.push(q3+' × $'+(p3+add)+' (3XL+)');
+  f('breakdown').textContent=(parts.join(' + ')||'Enter a quantity')+', '+place.toLowerCase()+(later?' (back print added with your quote)':'');
+  const est='$'+total+(later?' plus back print':'');
+  const body='Hi! I used the quote calculator.\n\nProduct: '+name+'\nQuantity: '+q1+' S-XL, '+q2+' 2XL, '+q3+' 3XL+ ('+q+' total)\nPlacement: '+place+'\nStarting estimate: '+est+'\n\nName:\nPhone:\nNeeded by:\nDesign idea (attach your logo or inspiration):\n';
   f('send').href='inquiry.html?'+new URLSearchParams({topic:'Quote request',estimate:body.split('\n\nName:')[0]}).toString();
 }
 document.getElementById('calc').addEventListener('input',upd);upd();
