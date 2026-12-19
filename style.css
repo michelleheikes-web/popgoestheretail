@@ -177,3 +177,11 @@ details.styles[open] summary{margin-bottom:.5rem}
 .faq-item summary{cursor:pointer;font-weight:800;padding:.8rem 0;min-height:44px}
 .faq-item p{margin:0 0 1rem}
 
+
+/* Rep Your Gear teaser */
+.teaser{background:var(--sun);border-top:var(--edge);border-bottom:var(--edge);padding:1.6rem 0}
+.teaser-inner{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem}
+.teaser-tag{margin:0;background:var(--ink);color:var(--sun);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;padding:.35rem .8rem;border-radius:999px}
+.teaser-text{flex:1 1 320px}
+.teaser-text h2{margin:0 0 .2rem;font-size:clamp(1.6rem,3.5vw,2.2rem)}
+.teaser-text p{margin:0;font-size:1.05rem}
