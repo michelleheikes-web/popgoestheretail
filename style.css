@@ -185,3 +185,7 @@ details.styles[open] summary{margin-bottom:.5rem}
 .teaser-text{flex:1 1 320px}
 .teaser-text h2{margin:0 0 .2rem;font-size:clamp(1.6rem,3.5vw,2.2rem)}
 .teaser-text p{margin:0;font-size:1.05rem}
+.teaser-form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.teaser-form input[type=email]{font:inherit;padding:.7rem 1rem;border:var(--edge);border-radius:999px;min-width:220px;background:var(--paper)}
+.teaser-form .btn{cursor:pointer;font:inherit;font-weight:800}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
